@@ -15,7 +15,7 @@ A C++ program that reads a matrix, an operator and, if needed, a second input, t
 | 2 | Abdullah Mohammed Said Salim | 2500689 | abdullah-salim11 | Matrix, simple operators, main |
 | 3 | Omar Alsayed Mohamed | 2500516 | omarsayed182007-cell | Input / output |
 | 4 | Ali Hossam Hanafy Mahmoud | 2500431 | EngAli213 | Multiply, power, determinant |
-| 5 | Omar Sherif Kamal | 2500487 | | Inverse, divide |
+| 5 | Omar Sherif Kamal | 2500487 | omrsherif2000-cloud | Inverse, divide |
 
 ## Architecture
 
