@@ -11,11 +11,11 @@ A C++ program that reads a matrix, an operator and, if needed, a second input, t
 
 | Person | Name | Student ID | GitHub username | Part |
 |---|---|---|---|---|
-| 1 | | | | Complex numbers |
-| 2 | | | | Matrix, simple operators, main |
-| 3 | | | | Input / output |
-| 4 | | | | Multiply, power, determinant |
-| 5 | | | | Inverse, divide |
+| 1 | Youssef Mohamed Abdelhalim | 2500719 | youssef657 | Complex numbers |
+| 2 | Abdullah Mohammed Said Salim | 2500689 | abdullah-salim11 | Matrix, simple operators, main |
+| 3 | Omar Alsayed Mohamed | 2500516 | omarsayed182007-cell | Input / output |
+| 4 | Ali Hossam Hanafy Mahmoud | 2500431 | EngAli213 | Multiply, power, determinant |
+| 5 | Omar Sherif Kamal | 2500487 | | Inverse, divide |
 
 ## Architecture
 
