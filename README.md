@@ -5,7 +5,9 @@ A C++ program that reads a matrix, an operator and, if needed, a second input, t
 **Deadline: Monday, Dec 28, 2026, 11:59 PM**
 
 - Who does what: [docs/TASKS.md](docs/TASKS.md)
-- How to work with Git: [docs/GIT_GUIDE.md](docs/GIT_GUIDE.md)
+- Your steps and limits: [docs/members](docs/members)
+- Every class and function: [docs/DESIGN.md](docs/DESIGN.md)
+- How to get and upload files: [docs/GIT_GUIDE.md](docs/GIT_GUIDE.md)
 
 ## Team
 
@@ -14,8 +16,9 @@ A C++ program that reads a matrix, an operator and, if needed, a second input, t
 | 1 | Youssef Mohamed Abdelhalim | 2500719 | youssef657 | Complex numbers |
 | 2 | Abdullah Mohammed Said Salim | 2500689 | abdullah-salim11 | Matrix, simple operators, main |
 | 3 | Omar Alsayed Mohamed | 2500516 | omarsayed182007-cell | Input / output |
-| 4 | Ali Hossam Hanafy Mahmoud | 2500431 | EngAli213 | Multiply, power, determinant |
+| 4 | Ali Hossam Hanafy Mahmoud | 2500431 | EngAli213 | Multiply, power |
 | 5 | Omar Sherif Kamal | 2500487 | omrsherif2000-cloud | Inverse, divide |
+| 6 | Khaled Ahmed Taha | 2500451 | | Operator check, power check, determinant |
 
 ## Architecture
 
@@ -48,7 +51,7 @@ Complex          real part, imaginary part, arithmetic
 | `src/` | The program |
 | `test_mains/` | One small test program per person |
 | `tests/` | Input and expected output files for the full program |
-| `docs/` | Tasks, Git guide, design diagram, work table |
+| `docs/` | Tasks, upload guide, design diagram, work table |
 
 ## Questions for the doctor
 
