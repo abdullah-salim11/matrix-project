@@ -18,7 +18,7 @@ A C++ program that reads a matrix, an operator and, if needed, a second input, t
 | 3 | Omar Alsayed Mohamed | 2500516 | omarsayed182007-cell | Input / output |
 | 4 | Ali Hossam Hanafy Mahmoud | 2500431 | EngAli213 | Multiply, power |
 | 5 | Omar Sherif Kamal | 2500487 | omrsherif2000-cloud | Inverse, divide |
-| 6 | Khaled Ahmed Taha | 2500451 | | Operator check, power check, determinant |
+| 6 | Khaled Ahmed Taha | 2500451 | KA7002 | Operator check, power check, determinant |
 
 ## Architecture
 
