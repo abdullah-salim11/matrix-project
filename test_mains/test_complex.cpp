@@ -25,5 +25,19 @@ int main() {
     check("reject empty", !parseComplex("", c));
 
     // TODO: add your own cases: i, -i, 2i, 1+, +, --5, 1+2i3
+        check("parse i", parseComplex("i", c));
+    checkText("value of i", "i", complexToText(c));
+    check("parse -i", parseComplex("-i", c));
+    checkText("value of -i", "-i", complexToText(c));
+    check("parse 2i", parseComplex("2i", c));
+    checkText("value of 2i", "2i", complexToText(c));
+    check("parse 100+150i", parseComplex("100+150i", c));
+    checkText("value of 100+150i", "100+150i", complexToText(c));
+    checkText("large number", "1234567", complexToText(Complex(1234567.0f)));
+
+    check("reject 1+", !parseComplex("1+", c));
+    check("reject +", !parseComplex("+", c));
+    check("reject --5", !parseComplex("--5", c));
+    check("reject 1+2i3", !parseComplex("1+2i3", c));
     return 0;
 }
