@@ -1,6 +1,5 @@
 // main.cpp - reads the input, calls the right function, prints the result.
-// Owner: Abdullah (Person 2)
-// This is the only file in src/ that prints.
+// Owner: Abdullah 
 #include <iostream>
 #include <string>
 #include "Complex.h"
@@ -12,20 +11,95 @@
 #include "Inverse.h"
 using namespace std;
 
-// Prints ERROR. main returns right after calling it.
 void printError() {
     cout << "ERROR" << endl;
 }
 
 int main() {
-    // TODO 5 (after the other parts are uploaded):
-    // 1. Read the first line with getline and turn it into a matrix.
-    //    If it fails, print ERROR and stop before reading anything else.
-    // 2. Read the operator line and check it.
-    // 3. + - * /  read a second matrix, then call the matching function.
-    //    ^        read the power, then call power.
-    //    T D I    read nothing more, then call the matching function.
-    // 4. If the function returns false, print ERROR and stop.
-    // 5. Print the result: a matrix, or a single number for D.
+    Matrix a, b, result;
+    string line;
+    getline(cin, line);
+    if (!parseMatrix(line, a)) { 
+        printError();
+        return 0;
+    }    
+
+    string op;
+    getline(cin, op);
+    if (!isValidOperator(op)) {
+        printError();
+        return 0;
+    }
+    if(op == "+" || op == "-" || op == "*" || op == "/") {
+        getline(cin, line);
+        if (!parseMatrix(line, b)) { 
+            printError();
+            return 0;
+        } 
+        switch(op[0]) {
+            case '+':
+                if (!add(a, b, result)) {
+                    printError();
+                    return 0;
+                }
+                cout << matrixToText(result) << endl;
+                break;
+            case '-':
+                if (!subtract(a, b, result)) {
+                    printError();
+                    return 0;
+                }
+                cout << matrixToText(result) << endl;
+                break;
+            case '*':
+                if (!multiply(a, b, result)) {
+                    printError();
+                    return 0;
+                }
+                cout << matrixToText(result) << endl;   
+                break;
+            case '/':
+                if (!divide(a, b, result)) {
+                    printError();
+                    return 0;
+                }
+                cout << matrixToText(result) << endl;
+                break;
+        }
+    }
+
+    else if(op == "^") {
+        int exponent;
+        getline(cin, line);
+        if (!parsePower(line, exponent)) {
+            printError();
+            return 0;
+        }
+        if (!power(a, exponent, result)) {
+            printError();
+            return 0;
+        }
+        cout << matrixToText(result) << endl;
+    }
+    
+    else if(op == "T") {
+        transpose(a, result);
+        cout << matrixToText(result) << endl;
+    }
+    else if(op == "D") {
+        Complex det;
+        if (!determinant(a, det)) {
+            printError();
+            return 0;
+        }
+        cout << complexToText(det) << endl;
+    }
+    else if(op == "I") {
+        if (!inverse(a, result)) {
+            printError();
+            return 0;
+        }
+        cout << matrixToText(result) << endl;
+    }    
     return 0;
 }
