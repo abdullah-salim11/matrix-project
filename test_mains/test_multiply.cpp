@@ -24,6 +24,42 @@ int main() {
     check("reject sizes, Example 8", !multiply(a, b, result));
     check("power rejects a non-square matrix", !power(b, 2, result));
 
-    // TODO: add your own cases: 2 x 3 times 3 x 1, complex values, power 3
+    float rectangle[] = {1, 2, 3, 4, 5, 6};
+    float column[] = {7, 8, 9};
+    float product[] = {50, 122};
+    fill(a, 2, 3, rectangle);
+    fill(b, 3, 1, column);
+    check("2 x 3 times 3 x 1", multiply(a, b, result) && matches(result, 2, 1, product));
+    check("reverse order has incompatible sizes", !multiply(b, a, result));
+    check("multiply preserves inputs", matches(a, 2, 3, rectangle) && matches(b, 3, 1, column));
+
+    // (1 + 2i)(3 - i) + (2 - i)(1 + i) = 8 + 6i
+    a.setSize(1, 2);
+    a.set(0, 0, Complex(1, 2));
+    a.set(0, 1, Complex(2, -1));
+    b.setSize(2, 1);
+    b.set(0, 0, Complex(3, -1));
+    b.set(1, 0, Complex(1, 1));
+    check("complex product", multiply(a, b, result) &&
+          result.getRows() == 1 && result.getCols() == 1 && isNear(result.get(0, 0), 8, 6));
+
+    float base[] = {1, 2, 3, 4};
+    float cubed[] = {37, 54, 81, 118};
+    fill(a, 2, 2, base);
+    check("power 3", power(a, 3, result) && matches(result, 2, 2, cubed));
+    check("power preserves input", matches(a, 2, 2, base));
+    check("reject zero exponent", !power(a, 0, result));
+    check("reject negative exponent", !power(a, -1, result));
+    check("reject overwriting an input", !multiply(a, a, a) && !power(a, 2, a) &&
+          matches(a, 2, 2, base));
+
+    // Squaring the largest identity matrix should leave every entry unchanged.
+    float identity[MAX_SIZE * MAX_SIZE] = {};
+    for (int i = 0; i < MAX_SIZE; i++) {
+        identity[i * MAX_SIZE + i] = 1;
+    }
+    fill(a, MAX_SIZE, MAX_SIZE, identity);
+    check("100 x 100 identity squared", power(a, 2, result) &&
+          matches(result, MAX_SIZE, MAX_SIZE, identity));
     return 0;
 }
