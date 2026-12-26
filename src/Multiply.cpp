@@ -3,19 +3,38 @@
 #include "Multiply.h"
 
 bool multiply(const Matrix& a, const Matrix& b, Matrix& result) {
-    // TODO 1:
-    // 1. Check that the columns of a equal the rows of b.
-    // 2. The result size is (rows of a) x (columns of b).
-    // 3. result(i, j) = sum over k of a(i, k) * b(k, j)
-    //    Start each sum from Complex(0).
-    return false;
+    if (a.getCols() != b.getRows() || &result == &a || &result == &b) {
+        return false;
+    }
+    if (!result.setSize(a.getRows(), b.getCols())) {
+        return false;
+    }
+
+    for (int i = 0; i < a.getRows(); i++) {
+        for (int j = 0; j < b.getCols(); j++) {
+            Complex sum(0);
+            for (int k = 0; k < a.getCols(); k++) {
+                Complex product = a.get(i, k).multiply(b.get(k, j));
+                sum = sum.add(product);
+            }
+            result.set(i, j, sum);
+        }
+    }
+    return true;
 }
 
 bool power(const Matrix& a, int exponent, Matrix& result) {
-    // TODO 2:
-    // 1. Check that a is square and exponent is at least 1.
-    // 2. Start with result = a.
-    // 3. Multiply by a, (exponent - 1) times.
-    //    Use a temporary matrix, because multiply cannot write into its input.
-    return false;
+    if (!a.isSquare() || a.getRows() == 0 || exponent < 1 || &result == &a) {
+        return false;
+    }
+
+    result = a;
+    Matrix temp;
+    for (int i = 1; i < exponent; i++) {
+        if (!multiply(result, a, temp)) {
+            return false;
+        }
+        result = temp;
+    }
+    return true;
 }
