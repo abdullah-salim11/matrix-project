@@ -1,5 +1,5 @@
-// Inverse.cpp - Owner: Omar Sherif (Person 5)
-// Guide: docs/members/5_Omar_Sherif.md
+// Inverse.cpp - matrix inverse and divide.
+// Owner: Omar Sherif
 #include "Inverse.h"
 #include "Multiply.h"
 
@@ -16,7 +16,6 @@ bool inverse(const Matrix& a, Matrix& result) {
         return false;
     }
 
-    // Start with [A | I]. Apply each row operation to both halves.
     int n = a.getRows();
     Matrix left = a;
     result.setSize(n, n);
@@ -25,7 +24,6 @@ bool inverse(const Matrix& a, Matrix& result) {
     }
 
     for (int c = 0; c < n; c++) {
-        // Pick the largest remaining entry in this column by magnitude.
         int pivotRow = c;
         for (int i = c + 1; i < n; i++) {
             if (left.get(i, c).magnitude() > left.get(pivotRow, c).magnitude()) {
@@ -41,13 +39,11 @@ bool inverse(const Matrix& a, Matrix& result) {
             swapRows(result, c, pivotRow);
         }
 
-        // Make the pivot 1, using its original value for the entire row.
         for (int j = 0; j < n; j++) {
             left.set(c, j, left.get(c, j).divide(pivot));
             result.set(c, j, result.get(c, j).divide(pivot));
         }
 
-        // Clear this column above and below the pivot.
         for (int i = 0; i < n; i++) {
             if (i == c) continue;
             Complex factor = left.get(i, c);

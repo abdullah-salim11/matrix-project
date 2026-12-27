@@ -1,16 +1,53 @@
-// Determinant.cpp - Owner: Khaled (Person 6)
-// Guide: docs/members/6_Khaled.md
+// Determinant.cpp - determinant by row elimination.
+// Owner: Khaled
 #include "Determinant.h"
 
+static void swapRows(Matrix& m, int first, int second) {
+    for (int j = 0; j < m.getCols(); j++) {
+        Complex temp = m.get(first, j);
+        m.set(first, j, m.get(second, j));
+        m.set(second, j, temp);
+    }
+}
+
 bool determinant(const Matrix& a, Complex& result) {
-    // TODO 2:
-    // 1. Check that a is square.
-    // 2. Work on a copy of a, so a does not change.
-    // 3. For each column c:
-    //    - pivot = the row from c down with the largest magnitude in column c
-    //    - if that value isZero(), the determinant is 0: store it, return true
-    //    - if the pivot row is not row c, swap them and flip the sign
-    //    - subtract a multiple of row c from each row below, to make zeros
-    // 4. result = the product of the diagonal, times the sign.
-    return false;
+    if (!a.isSquare() || a.getRows() == 0) {
+        return false;
+    }
+
+    int n = a.getRows();
+    Matrix m = a;
+    Complex det(1);
+
+    for (int c = 0; c < n; c++) {
+        int pivotRow = c;
+        for (int i = c + 1; i < n; i++) {
+            if (m.get(i, c).magnitude() > m.get(pivotRow, c).magnitude()) {
+                pivotRow = i;
+            }
+        }
+
+        if (m.get(pivotRow, c).isZero()) {
+            result = Complex(0);
+            return true;
+        }
+
+        if (pivotRow != c) {
+            swapRows(m, c, pivotRow);
+            det = det.multiply(Complex(-1));
+        }
+
+        Complex pivot = m.get(c, c);
+        det = det.multiply(pivot);
+
+        for (int i = c + 1; i < n; i++) {
+            Complex factor = m.get(i, c).divide(pivot);
+            for (int j = c; j < n; j++) {
+                m.set(i, j, m.get(i, j).subtract(factor.multiply(m.get(c, j))));
+            }
+        }
+    }
+
+    result = det;
+    return true;
 }

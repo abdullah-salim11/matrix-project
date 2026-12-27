@@ -1,5 +1,5 @@
-// Complex.cpp - Owner: Youssef (Person 1)
-// Guide: docs/members/1_Youssef.md
+// Complex.cpp - complex number arithmetic, reading and printing.
+// Owner: Youssef
 #include "Complex.h"
 #include <cmath>
 #include <cstdlib>
@@ -8,41 +8,33 @@
 using namespace std;
 
 Complex::Complex(float realPart, float imagPart) {
-    // TODO 1: store both parts
     real = realPart;
     imag = imagPart;
 }
 
 float Complex::getReal() const {
-    // TODO 1
     return real;
 }
 
 float Complex::getImag() const {
-    // TODO 1
     return imag;
 }
 
 Complex Complex::add(const Complex& other) const {
-    // TODO 2: (a+bi) + (c+di) = (a+c) + (b+d)i
     return Complex(real + other.real, imag + other.imag);
 }
 
 Complex Complex::subtract(const Complex& other) const {
-    // TODO 2: (a+bi) - (c+di) = (a-c) + (b-d)i
     return Complex(real - other.real, imag - other.imag);
 }
 
 Complex Complex::multiply(const Complex& other) const {
-    // TODO 2: (a+bi)(c+di) = (ac-bd) + (ad+bc)i
     float newReal = real * other.real - imag * other.imag;
     float newImag = real * other.imag + imag * other.real;
     return Complex(newReal, newImag);
 }
 
 Complex Complex::divide(const Complex& other) const {
-    // TODO 2: bottom = c*c + d*d
-    //         real = (ac+bd) / bottom, imaginary = (bc-ad) / bottom
     float bottom = other.real * other.real + other.imag * other.imag;
     float newReal = (real * other.real + imag * other.imag) / bottom;
     float newImag = (imag * other.real - real * other.imag) / bottom;
@@ -50,12 +42,10 @@ Complex Complex::divide(const Complex& other) const {
 }
 
 float Complex::magnitude() const {
-    // TODO 3: square root of (real*real + imag*imag)
     return sqrt(real*real + imag*imag);
 }
 
 bool Complex::isZero() const {
-    // TODO 3: compare the magnitude with a tiny limit such as 0.000001, not with ==
     return magnitude() < 0.000001f;
 }
 
@@ -66,7 +56,7 @@ static bool isValidReal(const string& s) {
     {
         start = 1;
     }
-    
+
     int dots = 0;
     bool hasDigit = false;
     for (int i = start; i < (int)s.size(); i++)
@@ -85,13 +75,6 @@ static bool isValidReal(const string& s) {
 }
 
 bool parseComplex(const string& text, Complex& result) {
-    // TODO 5:
-    // 1. Empty text is invalid.
-    // 2. No 'i' at the end: the whole text must be one valid real number.
-    // 3. 'i' at the end: remove it, then find the last + or - that is not
-    //    the first character. It separates the real and imaginary parts.
-    // 4. An imaginary part of "", "+" or "-" means 1, 1 or -1.
-    // 5. Check every character BEFORE using atof.
     if (text.empty()) return false;
     if (text.back() != 'i')
     {
@@ -142,6 +125,7 @@ bool parseComplex(const string& text, Complex& result) {
     result = Complex(realVal, imagVal);
     return true;
 }
+
 static string formatNumber(float x) {
     ostringstream out;
     out << fixed << setprecision(4) << x;
@@ -162,12 +146,6 @@ static string formatNumber(float x) {
 }
 
 string complexToText(const Complex& value) {
-    // TODO 4:
-    // 1. Round both parts to 4 decimals and remove trailing zeros.
-    // 2. Turn -0 into 0.
-    // 3. Imaginary part 0: print only the real part.
-    // 4. Real part 0: print only the imaginary part.
-    // 5. Otherwise print both, with + only when the imaginary part is positive.
     string r = formatNumber(value.getReal());
     string im = formatNumber(value.getImag());
     if (im == "0")

@@ -1,5 +1,5 @@
 // main.cpp - reads the input, calls the right function, prints the result.
-// Owner: Abdullah 
+// Owner: Abdullah
 #include <iostream>
 #include <string>
 #include "Complex.h"
@@ -10,20 +10,17 @@
 #include "Determinant.h"
 #include "Inverse.h"
 using namespace std;
-
 void printError() {
     cout << "ERROR" << endl;
 }
-
 int main() {
     Matrix a, b, result;
     string line;
     getline(cin, line);
-    if (!parseMatrix(line, a)) { 
+    if (!parseMatrix(line, a)) {
         printError();
         return 0;
-    }    
-
+    }
     string op;
     getline(cin, op);
     if (!isValidOperator(op)) {
@@ -32,10 +29,10 @@ int main() {
     }
     if(op == "+" || op == "-" || op == "*" || op == "/") {
         getline(cin, line);
-        if (!parseMatrix(line, b)) { 
+        if (!parseMatrix(line, b)) {
             printError();
             return 0;
-        } 
+        }
         switch(op[0]) {
             case '+':
                 if (!add(a, b, result)) {
@@ -56,7 +53,7 @@ int main() {
                     printError();
                     return 0;
                 }
-                cout << matrixToText(result) << endl;   
+                cout << matrixToText(result) << endl;
                 break;
             case '/':
                 if (!divide(a, b, result)) {
@@ -67,7 +64,6 @@ int main() {
                 break;
         }
     }
-
     else if(op == "^") {
         int exponent;
         getline(cin, line);
@@ -81,7 +77,6 @@ int main() {
         }
         cout << matrixToText(result) << endl;
     }
-    
     else if(op == "T") {
         transpose(a, result);
         cout << matrixToText(result) << endl;
@@ -100,6 +95,6 @@ int main() {
             return 0;
         }
         cout << matrixToText(result) << endl;
-    }    
+    }
     return 0;
 }

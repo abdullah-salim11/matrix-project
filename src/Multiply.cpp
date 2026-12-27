@@ -1,5 +1,5 @@
-// Multiply.cpp - Owner: Ali (Person 4)
-// Guide: docs/members/4_Ali.md
+// Multiply.cpp - matrix multiply and power.
+// Owner: Ali
 #include "Multiply.h"
 
 bool multiply(const Matrix& a, const Matrix& b, Matrix& result) {
