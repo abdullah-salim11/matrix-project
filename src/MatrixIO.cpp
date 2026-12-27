@@ -12,20 +12,20 @@ if ( text.size() < 3 )
 if ( text [0] != '[' || text[text.size() - 1] != ']' ) 
     return false ;
 
-string body = text.subtr( 1 , text.size() -2 );
-victor<string> rowstrings ;
+string body = text.substr( 1 , text.size() -2 );
+vector<string> rowStrings ;
 size_t start = 0 ;
 for ( size_t i = 0; i <= body.size() ; i++){
   if (i == body.size() || body[i] == ';' ){
-  string rowStr = body.subtr(start , i - start);
+  string rowStr = body.substr(start , i - start);
 
       if (rowStr.empty()) 
           return false ;
-      if (rowStr[0] == ' ' || rowStr[rowStr.size() -1) == ' '] )
+      if (rowStr[0] == ' ' || rowStr[rowStr.size() -1] == ' ' )
           return false ; 
 
-      rowstrings.pushback(rowStr) ;
-      if ((int)rowstrings.size() > MAX_SIZE)
+      rowStrings.push_back(rowStr) ;
+      if ((int)rowStrings.size() > MAX_SIZE)
           return false ;
 
       start = i + 1 ; 
@@ -99,25 +99,3 @@ string matrixToText(const Matrix& a) {
     return out;
 }
 
-
-    // TODO 1:
-    // 1. The first character must be [ and the last must be ].
-    // 2. Split what is between them into rows at each ;
-    // 3. Split each row into values at each space.
-    // 4. An empty row or an empty value is an error.
-    // 5. Every row must have as many values as the first row.
-    // 6. More than MAX_SIZE rows or columns is an error.
-    // 7. Turn each value into a number with parseComplex (Youssef).
-    // Tip: find the number of rows and columns first, call setSize,
-    // then fill in the values.
-    return false;
-}
-
-string matrixToText(const Matrix& a) {
-    // TODO 2:
-    // 1. Start with [
-    // 2. Add each value using complexToText (Youssef).
-    // 3. Put one space between values and one ; between rows.
-    // 4. End with ]
-    return "";
-}
