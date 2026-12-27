@@ -1,5 +1,5 @@
-// test_inverse.cpp - written by Omar Sherif (Person 5)
-// Build: g++ test_mains/test_inverse.cpp src/Inverse.cpp src/Multiply.cpp src/Matrix.cpp src/Complex.cpp -o test_inverse
+// test_inverse.cpp - tests inverse and divide.
+// Owner: Omar Sherif
 #include "check.h"
 #include "matrix_helpers.h"
 #include "../src/Inverse.h"
@@ -10,18 +10,15 @@ int main() {
     Matrix a, b, result, product;
     float identity[] = {1, 0, 0, 1};
 
-    // Example 5 in the handout
     float a5[] = {1, -2.5f, 4, 5.2f};
     float inv5[] = {0.3421f, 0.1645f, -0.2632f, 0.0658f};
     fill(a, 2, 2, a5);
     check("Example 5", inverse(a, result) && matches(result, 2, 2, inv5));
 
-    // Needs Ali's multiply
     check("A x inverse = identity",
           multiply(a, result, product) && matches(product, 2, 2, identity));
     check("A / A = identity", divide(a, a, result) && matches(result, 2, 2, identity));
 
-    // The first value is 0, so this needs a row swap
     float swapped[] = {0, 1, 1, 0};
     fill(b, 2, 2, swapped);
     check("row swap", inverse(b, result) && matches(result, 2, 2, swapped));
@@ -45,7 +42,6 @@ int main() {
     check("reject non-square divisor", !divide(a, b, result));
     check("reject incompatible sizes", !divide(b, a, result));
 
-    // A * inverse(B) differs from inverse(B) * A for these matrices.
     float numerator[] = {1, 2, 3, 4};
     float divisor[] = {1, 2, 0, 1};
     float quotient[] = {1, 0, 3, -2};
@@ -60,7 +56,6 @@ int main() {
     fill(a, 1, 2, row);
     check("rectangular numerator", divide(a, b, result) && matches(result, 1, 2, rowQuotient));
 
-    // Invert [1+i, 2; 0, i] and check the real and imaginary parts.
     b.setSize(2, 2);
     b.set(0, 0, Complex(1, 1));
     b.set(0, 1, Complex(2));

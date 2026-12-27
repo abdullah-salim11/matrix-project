@@ -1,5 +1,5 @@
-// test_complex.cpp - written by Youssef (Person 1)
-// Build: g++ test_mains/test_complex.cpp src/Complex.cpp -o test_complex
+// test_complex.cpp - tests the Complex class, parseComplex and complexToText.
+// Owner: Youssef
 #include "check.h"
 #include "../src/Complex.h"
 using namespace std;
@@ -24,8 +24,7 @@ int main() {
     check("reject 1.2.3", !parseComplex("1.2.3", c));
     check("reject empty", !parseComplex("", c));
 
-    // TODO: add your own cases: i, -i, 2i, 1+, +, --5, 1+2i3
-        check("parse i", parseComplex("i", c));
+    check("parse i", parseComplex("i", c));
     checkText("value of i", "i", complexToText(c));
     check("parse -i", parseComplex("-i", c));
     checkText("value of -i", "-i", complexToText(c));

@@ -1,5 +1,5 @@
-// test_multiply.cpp - written by Ali (Person 4)
-// Build: g++ test_mains/test_multiply.cpp src/Multiply.cpp src/Matrix.cpp src/Complex.cpp -o test_multiply
+// test_multiply.cpp - tests multiply and power.
+// Owner: Ali
 #include "check.h"
 #include "matrix_helpers.h"
 #include "../src/Multiply.h"
@@ -8,7 +8,6 @@ using namespace std;
 int main() {
     Matrix a, b, result;
 
-    // Example 2 in the handout
     float a2[] = {1, -2.5f, 4, 5.2f};
     float squared[] = {-9, -15.5f, 24.8f, 17.04f};
     fill(a, 2, 2, a2);
@@ -16,7 +15,6 @@ int main() {
     check("power 2, Example 2", power(a, 2, result) && matches(result, 2, 2, squared));
     check("power 1", power(a, 1, result) && matches(result, 2, 2, a2));
 
-    // Example 8 in the handout: 3 x 3 times 2 x 3
     float a8[] = {1, -2.5f, 3, 4, 5.25f, 6, 7, 8, 9.12f};
     float b8[] = {3, 4.2f, 10.2f, 12, -1, 0};
     fill(a, 3, 3, a8);
@@ -33,7 +31,6 @@ int main() {
     check("reverse order has incompatible sizes", !multiply(b, a, result));
     check("multiply preserves inputs", matches(a, 2, 3, rectangle) && matches(b, 3, 1, column));
 
-    // (1 + 2i)(3 - i) + (2 - i)(1 + i) = 8 + 6i
     a.setSize(1, 2);
     a.set(0, 0, Complex(1, 2));
     a.set(0, 1, Complex(2, -1));
@@ -53,7 +50,6 @@ int main() {
     check("reject overwriting an input", !multiply(a, a, a) && !power(a, 2, a) &&
           matches(a, 2, 2, base));
 
-    // Squaring the largest identity matrix should leave every entry unchanged.
     float identity[MAX_SIZE * MAX_SIZE] = {};
     for (int i = 0; i < MAX_SIZE; i++) {
         identity[i * MAX_SIZE + i] = 1;

@@ -1,4 +1,5 @@
-// check.h - shared by all test mains.
+// check.h - prints PASS or FAIL for each test.
+// Shared by all test mains
 #ifndef CHECK_H
 #define CHECK_H
 
